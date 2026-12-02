@@ -1,7 +1,7 @@
 # Personalized Proactive AI Tutor (`MP/1`)
 
 **Team:** Sarthak Singh (`2023CSB055`) & Mohit (`2023CSB096`)  
-**Supervisor:** Prof. MH (`manas.cs@faculty.iiests.ac.in`), Dept. of CST, IIEST Shibpur  
+**Supervisor:** Prof. Manas Hira, Dept. of CST, IIEST Shibpur  
 
 ---
 
