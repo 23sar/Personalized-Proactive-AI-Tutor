@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personalized Proactive AI Tutor</title>
+<style>
+    :root {
+        --bg-light: #F8F9FA;
+        --text-navy: #0B1E36;
+        --accent-teal: #00796B;
+        --accent-orange: #E65100;
+        --white: #FFFFFF;
+        --gray-light: #E0E0E0;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    
+    body {
+        background-color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .slide {
+        background-color: var(--bg-light);
+        width: 960px;
+        height: 540px; /* 16:9 aspect ratio */
+        position: relative;
+        overflow: hidden;
+        color: var(--text-navy);
+        padding: 40px 50px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Typography */
+    h1 { font-size: 42px; font-weight: 700; color: var(--text-navy); margin-bottom: 10px; }
+    h2 { font-size: 32px; font-weight: 600; color: var(--text-navy); margin-bottom: 20px; border-bottom: 3px solid var(--accent-teal); padding-bottom: 5px; display: inline-block; }
+    h3 { font-size: 20px; font-weight: 600; color: var(--accent-teal); margin-bottom: 10px; }
+    p, li { font-size: 16px; line-height: 1.4; color: var(--text-navy); }
+    ul, ol { margin-left: 20px; margin-bottom: 15px; }
+    
+    .text-center { text-align: center; }
+    .text-teal { color: var(--accent-teal); }
+    .text-orange { color: var(--accent-orange); }
+    .bold { font-weight: bold; }
+    .italic { font-style: italic; }
+
+    /* Layout Helpers */
+    .flex-row { display: flex; flex-direction: row; gap: 20px; width: 100%; }
+    .flex-col { display: flex; flex-direction: column; gap: 10px; }
+    .flex-1 { flex: 1; }
+    .justify-center { justify-content: center; }
+    .align-center { align-items: center; }
+    .space-between { justify-content: space-between; }
+    .mt-auto { margin-top: auto; }
+    .mt-10 { margin-top: 10px; }
+    .mt-20 { margin-top: 20px; }
+    .mb-10 { margin-bottom: 10px; }
+    
+    /* Components */
+    .card {
+        background: var(--white);
+        border-top: 4px solid var(--accent-teal);
+        padding: 20px;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        flex: 1;
+    }
+    
+    .card-orange { border-top-color: var(--accent-orange); }
+
+    .highlight-box {
+        background: #E0F2F1; 
+        border-left: 4px solid var(--accent-teal);
+        padding: 15px;
+        font-weight: 600;
+        text-align: center;
+        font-size: 20px;
+        margin: 15px 0;
+    }
+
+    .arrow-down { text-align: center; font-size: 24px; color: var(--accent-orange); line-height: 1; margin: 5px 0; }
+    .arrow-right { font-size: 20px; color: var(--accent-orange); margin: 0 10px; }
+
+    /* Flowchart Specifics */
+    .flow-node {
+        background: var(--white);
+        border: 2px solid var(--accent-teal);
+        border-radius: 6px;
+        padding: 8px 12px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 15px;
+    }
+    .flow-node.orange { border-color: var(--accent-orange); background: #FFF3E0; }
+
+    .diagram-container { display: flex; width: 100%; height: 100%; align-items: flex-start; gap: 20px;}
+    .main-flow { flex: 2; display: flex; flex-direction: column; align-items: center; }
+    .side-inputs { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+    
+    .side-box {
+        background: #F0F4F8;
+        border: 1px solid var(--gray-light);
+        padding: 12px;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    .side-box ul { margin-left: 15px; margin-bottom: 0; font-size: 14px;}
+
+    /* Slide 1 Specific */
+    .s1-content { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center; }
+    .s1-title { font-size: 54px; color: var(--text-navy); margin-bottom: 15px; }
+    .s1-subtitle { font-size: 28px; color: var(--accent-teal); margin-bottom: 30px; font-weight: 400; }
+    
+    /* Footer */
+    .footer { position: absolute; bottom: 15px; right: 20px; font-size: 12px; color: #888; }
+</style>
+</head>
+<body>
+
+    <!-- SLIDE 1 -->
+    <div class="slide">
+        <div class="s1-content">
+            <h1 class="s1-title">Personalized Proactive AI Tutor</h1>
+            <h2 class="s1-subtitle" style="border:none;">From Answer Generation to Learner-Aware Pedagogy</h2>
+            <div class="highlight-box" style="margin-top: 40px;">
+                An AI tutoring system that observes, models, intervenes, evaluates, and adapts.
+            </div>
+        </div>
+        <div class="footer">Slide 1 / 8</div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+        <h2>Why we need Personalised AI!</h2>
+        <div class="flex-row mt-10">
+            <div class="card flex-col">
+                <h3>Human Tutor</h3>
+                <p>Can provide highly tailored, deeply personalized 1-on-1 tutoring to a student.[cite: 2]</p>
+                <div class="mt-auto">
+                    <span class="bold text-orange">Scale Barrier:</span>
+                    <p>However, teachers cannot continuously sustain this direct support for every student.[cite: 2]</p>
+                </div>
+            </div>
+            <div class="card card-orange flex-col">
+                <h3 class="text-orange">AI Scaling</h3>
+                <p>AI holds the power to scale individual guidance to millions of learners simultaneously.[cite: 2]</p>
+                <div class="mt-auto">
+                    <span class="bold text-teal">Cognitive State:</span>
+                    <p>To succeed, the AI must deeply comprehend each student's active cognitive and learning state.[cite: 2]</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="highlight-box mt-20">
+            Answering a question is not the same as teaching. Existing AI tutors only react. A truly effective system must proactively model and guide the student.[cite: 2]
+        </div>
+        <div class="footer">Slide 2 / 8</div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+        <h2>Why Existing AI Tutoring Is Not Enough</h2>
+        <div class="flex-row mt-10" style="height: 65%;">
+            <div class="flex-1 flex-col justify-center" style="background: #FFF; padding: 20px; border-radius: 8px; border: 1px solid #ddd;">
+                <h3 style="color:#666;">Reactive Tutor (Status Quo)</h3>
+                <ol style="color:#666; font-size:15px; margin-left: 25px;">
+                    <li class="mb-10"><strong>1. Student Asks:</strong> Entirely passive, waiting for direct user input.[cite: 2]</li>
+                    <li class="mb-10"><strong>2. AI Answers:</strong> Provides a direct answer without assessing grasp.[cite: 2]</li>
+                    <li><strong>3. Next Interaction:</strong> No memory of student's struggle or conceptual gaps.[cite: 2]</li>
+                </ol>
+            </div>
+
+            <div class="flex-1 flex-col justify-center" style="background: #F0FDF4; padding: 20px; border-radius: 8px; border: 2px solid var(--accent-teal);">
+                <h3>Proactive Tutor (Proposed)</h3>
+                <ol style="color:var(--text-navy); font-size:15px; margin-left: 25px;">
+                    <li class="mb-10"><strong>1. Observe:</strong> Monitors active learner interactions.[cite: 2]</li>
+                    <li class="mb-10"><strong>2. Understand Learner:</strong> Dynamic cognitive modeling.[cite: 2]</li>
+                    <li class="mb-10"><strong>3. Detect Difficulty:</strong> Catches gaps and forgetting.[cite: 2]</li>
+                    <li class="mb-10"><strong>4. Decide to Intervene:</strong> Applies pedagogical rules.[cite: 2]</li>
+                    <li><strong>5. Guide Student:</strong> Delivers targeted Socratic support.[cite: 2]</li>
+                </ol>
+            </div>
+        </div>
+        <h2 class="text-center text-orange" style="width: 100%; border:none; margin-top: 20px; font-size: 26px;">
+            "Don’t only answer the student. Understand the student."
+        </h2>
+        <div class="footer">Slide 3 / 8</div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide">
+        <h2>What Are We Building?</h2>
+        <p class="mb-10" style="font-size: 15px;">We are building a proactive AI tutoring system that observes learner interactions, maintains a dynamic learner model, detects learning difficulties and forgetting, decides when and how to intervene using explicit pedagogical rules, uses an LLM and course-grounded RAG to deliver Socratic guidance, and provides teachers with real-time oversight and intervention control.[cite: 2]</p>
+        <div class="flex-row mt-10" style="height: 100%; align-items: stretch;">
+            
+            <div class="card flex-col">
+                <div class="text-center text-teal" style="font-size: 30px;">🧠</div>
+                <h3 class="text-center">Adaptive Learner Modeling</h3>
+                <ul style="font-size:14px;">
+                    <li>Observes and tracks active learner interactions.[cite: 2]</li>
+                    <li>Maintains a highly dynamic, individualized student model.[cite: 2]</li>
+                    <li>Detects knowledge gaps, learning difficulties, and forgetting.[cite: 2]</li>
+                </ul>
+            </div>
+
+            <div class="card card-orange flex-col">
+                <div class="text-center text-orange" style="font-size: 30px;">🧭</div>
+                <h3 class="text-center text-orange">Proactive Pedagogical Guidance</h3>
+                <ul style="font-size:14px;">
+                    <li>Determines when and how to intervene based on learner state.[cite: 2]</li>
+                    <li>Uses LLMs with course-grounded RAG for guided tutoring.[cite: 2]</li>
+                    <li>Delivers guided, Socratic interaction rather than direct answers.[cite: 2]</li>
+                </ul>
+            </div>
+
+            <div class="card flex-col">
+                <div class="text-center text-teal" style="font-size: 30px;">👨‍🏫</div>
+                <h3 class="text-center">Teacher-in-the-Loop</h3>
+                <ul style="font-size:14px;">
+                    <li>Provides educators with real-time class monitoring.[cite: 2]</li>
+                    <li>Enables teacher validation and feedback.[cite: 2]</li>
+                    <li>Supports manual intervention and AI override.[cite: 2]</li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="footer">Slide 4 / 8</div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide">
+        <h2>System Concept / Core Loop</h2>
+        <div class="diagram-container">
+            <!-- Side Inputs -->
+            <div class="side-inputs">
+                <div class="side-box">
+                    <h4 class="text-teal mb-10">Continuous Telemetry</h4>
+                    <ul>
+                        <li>Timing & Pace[cite: 2]</li>
+                        <li>Incorrect Answers[cite: 2]</li>
+                        <li>Hesitations & Pauses[cite: 2]</li>
+                        <li>Hint requests & Edits</li>
+                    </ul>
+                </div>
+                <div class="side-box">
+                    <h4 class="text-teal mb-10">Student Model</h4>
+                    <ul>
+                        <li>Knowledge State / Skills[cite: 2]</li>
+                        <li>Behavior / Engagement[cite: 2]</li>
+                        <li>Temporal (Forgetting risk)[cite: 2]</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Main Flow -->
+            <div class="main-flow">
+                <div class="flex-row" style="flex-wrap:wrap; justify-content:center; gap: 8px;">
+                     <div class="flow-node">Observe</div>
+                     <div class="arrow-right">→</div>
+                     <div class="flow-node">Model</div>
+                     <div class="arrow-right">→</div>
+                     <div class="flow-node">Detect</div>
+                     <div class="arrow-down" style="width:100%;">↓</div>
+                     <div class="flow-node orange">Understand WHY</div>
+                     <div class="arrow-right">→</div>
+                     <div class="flow-node orange">Decide</div>
+                     <div class="arrow-right">→</div>
+                     <div class="flow-node">Intervene</div>
+                     <div class="arrow-down" style="width:100%;">↓</div>
+                     <div class="flow-node">Evaluate</div>
+                     <div class="arrow-right">→</div>
+                     <div class="flow-node">Update</div>
+                </div>
+                <!-- Visual Loop Return -->
+                <div style="width: 80%; border-bottom: 2px dashed var(--accent-teal); border-left: 2px dashed var(--accent-teal); height: 30px; margin-top: 10px; border-bottom-left-radius: 10px;"></div>
+                <div style="text-align:left; width: 80%; color:var(--accent-teal); font-size: 24px; line-height: 0.5;">↑</div>
+                <p class="mt-10 italic" style="font-size:14px; color:#666;">Before showing a giant technical architecture, introduce the simple idea. This is the conceptual heart of the project.[cite: 2]</p>
+            </div>
+        </div>
+        <div class="footer">Slide 5 / 8</div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide">
+        <h2>Adaptive Intervention Workflow</h2>
+        
+        <div class="flex-row" style="align-items: stretch; height: 65%;">
+            <!-- Column 1 -->
+            <div class="flex-1 flex-col align-center">
+                <div class="flow-node" style="background:#E3F2FD;">1. Student Solves Question</div>
+                <div class="arrow-down">↓</div>
+                <div class="side-box text-center" style="width:100%;">
+                    <strong>AI Monitors Signals:</strong>[cite: 2]<br>
+                    Timing & Pace • Incorrect Answers • Hesitations & Pauses[cite: 2]
+                </div>
+                <div class="arrow-down">↓</div>
+                <div class="flow-node" style="width:100%; background:#E8F5E9; border-color:#4CAF50;">IF CORRECT: Next Q ➔[cite: 2]</div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="flex-1 flex-col justify-center">
+                <div class="arrow-right" style="text-align:center; transform: rotate(45deg);">↘</div>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="flex-1 flex-col">
+                <div class="flow-node orange" style="width:100%;">2. AI Intervenes[cite: 2]</div>
+                <div class="arrow-down">↓</div>
+                <div class="side-box" style="background:#FFF3E0;">
+                    <strong>Triggered by extended timing, forgetting, or poor performance:</strong>[cite: 2]
+                    <ul class="mt-10">
+                        <li><strong>Socratic Hints:</strong> Targeted, guided clues.[cite: 2]</li>
+                        <li><strong>Smart Recap:</strong> Triggers early recap if excessive time was spent.[cite: 2]</li>
+                    </ul>
+                </div>
+                <div class="arrow-down">↓</div>
+                <div class="side-box" style="background:#FFEbee; border-color:#F44336;">
+                    <strong>Persistent Incorrectness ➔ Active Knowledge Tracing</strong>[cite: 2]
+                    <ul class="mt-10" style="font-size:12px;">
+                        <li><strong>Change Difficulty:</strong> Scales complexity down.[cite: 2]</li>
+                        <li><strong>Topic Recap:</strong> Re-teaches concepts.[cite: 2]</li>
+                        <li><strong>Extra Time:</strong> Adapts learning velocity.[cite: 2]</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer">Slide 6 / 8</div>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide">
+        <h2>Implementation Scope & Evaluation</h2>
+        <div class="flex-row" style="height: 100%;">
+            
+            <div class="card flex-col">
+                <h3>A. Current Scope</h3>
+                <div>
+                    <span class="bold text-teal">Keywords & Features:</span>
+                    <ul style="font-size:13px;">
+                        <li>Knowledge tracing (KT)[cite: 2]</li>
+                        <li>Forgetting / Revision Model[cite: 2]</li>
+                        <li>Proactive Intervention decision making[cite: 2]</li>
+                        <li>Explainability for flagging[cite: 2]</li>
+                        <li>Feedback loop[cite: 2]</li>
+                    </ul>
+                </div>
+                <div class="mt-auto">
+                    <span class="bold" style="color:#888;">OUT (Future):</span>
+                    <ul style="font-size:13px; color:#888;">
+                        <li>Emotion/Eye tracking</li>
+                        <li>Biometric sensing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card flex-col">
+                <h3>B. Tech Stack</h3>
+                <ul style="font-size:15px; list-style-type: none; margin-left:0;">
+                    <li><strong>Frontend:</strong> React / Next.js</li>
+                    <li class="mt-10"><strong>Backend:</strong> FastAPI</li>
+                    <li class="mt-10"><strong>Database:</strong> PostgreSQL / pgvector</li>
+                    <li class="mt-10"><strong>Orchestration:</strong> Finite State Machine / LangGraph[cite: 2]</li>
+                    <li class="mt-10"><strong>LLM:</strong> Gemini API (or equiv)</li>
+                </ul>
+            </div>
+
+            <div class="card card-orange flex-col">
+                <h3 class="text-orange">C. Evaluation</h3>
+                <div>
+                    <span class="bold">Compare:</span>
+                    <ol style="font-size:13px; margin-left: 20px;">
+                        <li>Reactive AI</li>
+                        <li>Personalized Reactive AI</li>
+                        <li>Personalized Proactive AI</li>
+                    </ol>
+                </div>
+                <div class="mt-10">
+                    <span class="bold">Measure:</span>
+                    <ul style="font-size:13px;">
+                        <li>Learning gain & Retention</li>
+                        <li>Time to mastery</li>
+                        <li>Independent solving rate</li>
+                        <li>Intervention effectiveness</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer">Slide 7 / 8</div>
+    </div>
+
+    <!-- SLIDE 8 -->
+    <div class="slide">
+        <h2>From Answer Generator to Pedagogical Partner</h2>
+        
+        <div class="flex-col align-center justify-center flex-1">
+            
+            <div class="text-center" style="font-size: 22px; font-weight: bold; color: var(--accent-teal); letter-spacing: 2px; margin-bottom: 30px;">
+                OBSERVE → MODEL → DETECT → UNDERSTAND WHY → DECIDE → INTERVENE → EVALUATE → UPDATE ↺[cite: 2]
+            </div>
+
+            <div class="flex-row space-between" style="width: 85%; margin-bottom: 30px;">
+                <div class="side-box text-center flex-1">
+                    <strong>1. Understand the learner</strong><br>not just the question.
+                </div>
+                <div class="side-box text-center flex-1" style="background:#FFF3E0; border-color:var(--accent-orange);">
+                    <strong>2. Intervene when needed</strong><br>not whenever an error occurs.
+                </div>
+                <div class="side-box text-center flex-1">
+                    <strong>3. Keep the teacher in control.</strong>
+                </div>
+            </div>
+
+            <h3 class="text-center text-navy" style="font-size: 26px; border: none;">
+                Personalized + Proactive + Pedagogically Controlled + Teacher-Supervised
+            </h3>
+
+            <div class="mt-auto text-center w-100" style="font-size: 22px; font-weight: bold; color: var(--accent-orange); margin-top: 40px;">
+                Questions & Discussion
+            </div>
+        </div>
+
+        <div class="footer">Slide 8 / 8</div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Environment & Local Storage
+.env
+backend/.env
+frontend/.env
+backend/storage/
+*.db
+*.sqlite3

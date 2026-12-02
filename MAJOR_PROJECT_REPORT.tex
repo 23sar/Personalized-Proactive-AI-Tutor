@@ -1,0 +1,157 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+
+\begin{document}
+
+\title{Design and Implementation of a Personalized Proactive AI Tutor: From Reactive Answer Generation to Voice-Enabled, Learner-Aware Pedagogy}
+
+\author{
+\IEEEauthorblockN{Sarthak Singh (2023CSB055), Mohit (2023CSB096)}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Technology} \\
+\textit{Indian Institute of Engineering Science and Technology (IIEST), Shibpur}\\
+Major Project Part 1 (MP/1) \textbar{} Supervised by Prof. MH (\texttt{manas.cs@faculty.iiests.ac.in})}
+}
+
+\maketitle
+
+\begin{abstract}
+Generative Artificial Intelligence (GenAI) has scaled access to educational assistance, yet contemporary conversational AI tutors remain predominantly reactive---waiting passively for student prompts and frequently revealing direct answers that promote answer dependence over conceptual mastery. Grounded in Bloom's 2-Sigma Problem, Vygotsky's Zone of Proximal Development, Cognitive Load Theory (CLT), and Multimedia Learning Theory (MLT), this report presents the architecture, literature synthesis, and implementation blueprint of a \textbf{Personalized Proactive AI Tutor} (MP/1). Our five-tier system integrates: (1) a \textbf{Revision-First Entry Gate} with mixed-format assessments (\texttt{MCQ}, \texttt{Short Answer}, \texttt{One-Word}, \texttt{Yes/No}) driven by a \textbf{Hybrid Bayesian Knowledge Tracing (BKT) and Exponential Forgetting Model}; (2) \textbf{Dual-Level Knowledge Grounding} inside unified PostgreSQL + \texttt{pgvector} pairing \textbf{Micro-Lesson Cards} with Hybrid Search (\texttt{pgvector} semantic + \texttt{TSVECTOR} keyword) over instructor PDFs and allowlisted URLs, verified via a \textbf{``View Original Page'' Modal}; (3) a swappable LLM adapter acting \textbf{strictly as a pedagogical bridge} over retrieved evidence; (4) 3--5\,s micro-batched DOM telemetry fused with privacy-first \textbf{client-side camera concentration flags}; (5) a \textbf{LangGraph / Finite State Machine (FSM) Orchestrator} with programmatic answer-leak guardrails and \textbf{proactive Socratic voice interruptions} via a configurable voice-cloning layer (\textbf{OpenVoice}, \textbf{MiniMax}, \textbf{Gemini TTS}); and (6) role-based Teacher and Admin consoles (\texttt{React + Vite}) offering explainable cognitive flags and live AI override. We synthesize primary literature across \textit{Jill Watson}, \textit{MuDoC}, \textit{CS50 Duck}, \textit{Khanmigo}, \textit{LearnLM}, \textit{LLMKT}, and \textit{Lumilo}, and specify our hybrid Docker-DB + native-GPU deployment, evaluation protocol, and future research roadmap.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Proactive AI Tutor, Intelligent Tutoring Systems, Bayesian Knowledge Tracing, Socratic Dialogue, Retrieval-Augmented Generation, Voice Cloning, Cognitive Load Theory, Teacher-in-the-Loop.
+\end{IEEEkeywords}
+
+\section{Introduction}
+One-to-one human tutoring remains the empirical benchmark for instructional effectiveness. In 1984, Benjamin Bloom demonstrated that students receiving 1-to-1 mastery tutoring outperform conventionally taught peers by two standard deviations---surpassing roughly 98\% of control-group learners---known as \textbf{Bloom's 2-Sigma Problem} \cite{bloom1984}. Although human tutors dynamically adapt difficulty, detect hesitation, and scaffold reasoning, one-to-one instruction cannot scale across large classrooms.
+
+Four practical classroom breakdowns further motivate this work: (1) students increasingly disengage from lectures in favor of instant GenAI answers; (2) last-minute GenAI cramming distorts conventional exam validity; (3) regional language and pacing differences hinder uniform classroom delivery; and (4) ``silent strugglers'' rarely ask reactive bots for help before failing. To address these gaps, our \textbf{Personalized Proactive AI Tutor} executes a continuous 15-step closed loop: \textit{Observe $\rightarrow$ Model $\rightarrow$ Detect $\rightarrow$ Understand WHY $\rightarrow$ Decide $\rightarrow$ Intervene $\rightarrow$ Evaluate $\rightarrow$ Update}, coupled with two-way cloned voice interaction and live instructor oversight.
+
+\section{Literature Review and Comparative Analysis}
+\subsection{Cognitive, Pedagogical, and Analytics Foundations}
+Vygotsky's Zone of Proximal Development \cite{vygotsky1978}, Anderson and Krathwohl's revised Bloom's Taxonomy \cite{anderson2001}, and Freeman et al.'s STEM meta-analysis \cite{freeman2014} establish that structured, active scaffolding yields superior learning gains over passive instruction. However, \textbf{Cognitive Load Theory (CLT)} \cite{sweller1988} warns that poorly integrated multi-source interfaces cause split-attention overload in working memory, while \textbf{Multimedia Learning Theory (MLT)} \cite{mayer2002} and \textbf{Levels of Processing} \cite{craik1972} demonstrate that bounded verbal-visual integration and active verification strengthen retention. D'Mello and Graesser \cite{dmello2012} showed that confusion decays into disengagement unless regulated early, while Cuban \cite{cuban2001} documented how classroom software becomes ``oversold and underused'' when disconnected from teacher workflows. To translate raw behavior into actionable oversight, Kovanovi\'c et al.\ \cite{kovanovic2015} modeled session timing from web logs, and Verbert et al.\ \cite{verbert2014} established interpretability guidelines for learning analytics dashboards.
+
+\subsection{Document-Grounded and Socratic Conversational AI}
+\begin{itemize}
+    \item \textbf{Jill Watson} \cite{goel2016,kakar2024}: Scaled LTI-embedded courseware RAG across 1,500+ students, improving teaching presence, completion rates, and mean grades (91.4\% vs.\ 86.6\%), yet remains strictly reactive without student mastery or hesitation tracking.
+    \item \textbf{MuDoC} \cite{taneja2025a,taneja2025b}: Added Mask R-CNN layout parsing, DPR + CLIP multimodal retrieval, and a side-by-side \texttt{PDF.js} viewer with clickable citations, \textit{Summarize}, and \textit{ELI10}. In a user study ($n=30$), MuDoC strongly boosted engagement (26/30) and trust (20/30), but yielded no significant score gain ($\hat{\beta}=-0.350, p=0.518$), attributed to split-attention cognitive load. Our \textbf{Micro-Lesson Card + Modal} design retains verifiability while curbing visual overload.
+    \item \textbf{CS50 Duck \cite{malan2023} and Khanmigo \cite{khan2023}}: Enforce Socratic non-spoiling guardrails, but remain strictly reactive to typed student queries without DOM telemetry, visual attention monitoring, or live classroom takeover.
+    \item \textbf{LearnLM \cite{learnlm2024} and LLMKT \cite{scarlatos2025}}: LearnLM aligns model weights to learning-science principles, while LLMKT traces Knowledge Components across dialogue turns; neither integrates browser/camera telemetry, forgetting curves, or proactive voice interruptions.
+    \item \textbf{Lumilo \cite{holstein2019}}: Demonstrated that real-time AI awareness of student struggle improves learning outcomes via \textit{Teacher--AI complementarity}. Our Tier-5 console brings explainable live orchestration into standard web browsers without mixed-reality hardware.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Comparative Feature Analysis of Representative AI Tutoring Systems vs. Proposed System (MP/1)}
+\label{tab:comparison}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{System} & \textbf{Grounded RAG} & \textbf{KT \& Forgetting} & \textbf{DOM / Cam Telemetry} & \textbf{Proactive Triggers} & \textbf{FSM / Guardrails} & \textbf{Voice Cloning} & \textbf{Live Teacher Override} \\
+\midrule
+Jill Watson \cite{kakar2024} & Course PDFs & No & No & No & Prompt & No & LMS logs \\
+MuDoC \cite{taneja2025b} & Multimodal PDF & No & No & No & No & No & No \\
+CS50 Duck \cite{malan2023} & Course context & No & No & No & Prompt/TF & No & Post-hoc \\
+Khanmigo \cite{khan2023} & Curriculum & Platform & No & No & Prompt & No & Dashboard \\
+LearnLM \cite{learnlm2024} & Prompted & No & No & Prompt & Fine-tuned & No & No \\
+LLMKT \cite{scarlatos2025} & Dialogue & Dialogue KT & No & No & N/A & No & No \\
+Lumilo \cite{holstein2019} & ITS rules & BKT & ITS logs & Teacher alerts & Rule ITS & No & Smart glasses \\
+\textbf{Proposed (MP/1)} & \textbf{PDF + Allowlist URL} & \textbf{Hybrid BKT + Decay} & \textbf{DOM + Client Cam} & \textbf{Voice + UI} & \textbf{FSM + Leak Guard} & \textbf{OpenVoice/MiniMax} & \textbf{Live WebSocket} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{System Architecture and Engineering Design}
+\subsection{Five-Tier Architecture, Roles, and Hybrid Deployment}
+The system targets demo validation (5--20 users) scaling to classroom deployment (50--120 concurrent students) across three JWT-authenticated roles (\textit{Student}, \textit{Teacher}, \textit{Admin}). Both teachers and admins hold full course and content control, while teachers hold live override powers and observe attention strictly as flags and scores:
+\begin{itemize}
+    \item \textbf{Tier 1 (Sensory Frontend):} React + Vite, TypeScript, Tailwind CSS, and Zustand, featuring toggleable Split-Screen/Full-Screen layouts and Normal/Dark themes. Delivers the Revision Gate, Micro-Lesson Cards, ``View Original Page'' Modal, two-way voice controls, browser DOM telemetry (\texttt{useTelemetry}), and client-side camera tracking (MediaPipe Face Landmarker).
+    \item \textbf{Tier 2a (API \& Signal Gateway):} FastAPI and Uvicorn ingest micro-batched telemetry every 3--5\,s into a sliding window, normalize latencies against per-student baselines, and stream SSE/WebSocket updates, with separable GPU workers for classroom scaling.
+    \item \textbf{Tier 2b (Cognitive \& FSM Orchestrator):} Runs Hybrid BKT + forgetting decay, root-cause diagnosis (\textit{WHY?}), cooldown-enforced policy selection, and a LangGraph/FSM Socratic reasoning-and-acting state machine \cite{yao2022}.
+    \item \textbf{Tier 3 (Grounded LLM Bridge \& Voice Layer):} Connects a swappable LLM adapter (Gemini API default) strictly as a \textbf{pedagogical bridge} over Dual-Level Hybrid RAG \cite{lewis2020}---never answering from unconstrained memory---paired with a pluggable \texttt{VoiceProvider} (\textbf{OpenVoice}, \textbf{MiniMax}, \textbf{Gemini TTS}).
+    \item \textbf{Tier 4 \& 5 (Unified Persistence \& Staff Consoles):} Consolidates relational state, BKT logs, and vector embeddings inside a single PostgreSQL + \texttt{pgvector} database \cite{johnson2019,sadalage2012} running in Docker (\texttt{docker-compose.yml}) for local demo while FastAPI + OpenVoice execute natively in a Python \texttt{.venv} for direct laptop GPU access, swapping via \texttt{DATABASE\_URL} to cloud Postgres (Neon/Supabase) at classroom scale. Local \texttt{./storage/} handles media behind an S3-swappable interface.
+\end{itemize}
+
+\subsection{Revision-First Entry Gate and Hybrid Student Model}
+Upon login and subject selection, the student completes a 3--5 question mixed-format warm-up (\texttt{MCQ}, \texttt{Short Answer}, \texttt{One-Word}, \texttt{Yes/No}) covering previously studied concepts, drawn from a hybrid pool (professor question bank + PDF-grounded LLM generation).
+
+Under the hood, mastery $P(L_t) \in [0,1]$ for concept $c$ updates via format-aware Bayesian Knowledge Tracing (guess $P(G)=0.50$ for Yes/No, $0.25$ for MCQ, $0.05$ for Short/One-Word):
+\begin{equation}
+P(L_{t+1}) = P(L_t \mid \text{obs}_t) + \bigl(1 - P(L_t \mid \text{obs}_t)\bigr) P(T)
+\end{equation}
+Temporal forgetting is modeled via exponential retention decay:
+\begin{equation}
+R_c(\Delta t) = P(L_t) \cdot \exp\!\left(-\frac{\Delta t}{S_c}\right)
+\end{equation}
+where $\Delta t$ denotes elapsed time since practice and stability $S_c$ grows on unassisted recall. Combined with warm-up accuracy, attempt count, and normalized response latency \cite{kovanovic2015}, the system routes learners to \textit{Continue Learning} ($\bar{R} \ge 0.70$) or \textit{Targeted Revision} ($\bar{R} < 0.70$).
+
+\subsection{Privacy-First Telemetry, Diagnosis, and FSM Guardrails}
+Browser telemetry logs response time, idle streaks, backspace/erase ratios, hint clicks, and focus loss. Client-side MediaPipe Face Landmarker monitors gaze deviation and eye-closure locally; \textbf{no raw video leaves the browser}. Both streams are micro-batched every 3--5\,s into a backend sliding window, surfacing only attention flags and numeric scores subject to configurable duration and cooldown thresholds.
+
+Detected friction triggers a six-way root-cause diagnosis (\textit{Concentration Loss}, \textit{Careless Slip}, \textit{Forgotten Concept}, \textit{Concept Gap}, \textit{High Load}, \textit{Persistent Failure}), mapped by the Policy Engine to targeted actions (\textit{Voice Check-In}, \textit{Gentle Nudge}, \textit{Smart Recap}, \textit{Socratic Question}, \textit{Difficulty Step-Down}, or \textit{Teacher Escalation}). The LangGraph/FSM orchestrator passes every LLM response through a programmatic \texttt{LEAK\_GUARDRAIL\_CHECK} against the question's answer key before streaming text and cloned-voice audio.
+
+\subsection{Dual-Level Knowledge Base and Configurable Voice Cloning}
+Course PDFs and excerpts from \textbf{teacher-allowlisted URLs} (e.g., GeeksforGeeks, W3Schools) are stored in a \textbf{Dual-Level Knowledge Base} inside unified PostgreSQL + \texttt{pgvector}: topic-ordered \textbf{Micro-Lesson Cards} for reading and 400--600 word overlapping \texttt{knowledge\_chunks} indexed with \textbf{Hybrid Search} (semantic vector cosine similarity plus PostgreSQL \texttt{TSVECTOR} keyword ranking). Because the LLM serves strictly as a grounded bridge over retrieved chunks, ungrounded hallucination is prevented. Clicking any citation opens the \textbf{``View Original Page'' Modal} for verification without split-screen clutter. Tutor replies can be synthesized in a teacher- or student-configured cloned voice via the unified \texttt{VoiceProvider} interface (\textbf{OpenVoice}, \textbf{MiniMax}, or \textbf{Gemini TTS}).
+
+\section{Proposed Comparative Evaluation Protocol}
+\subsection{Three-Arm Educational Experiment}
+Building on \cite{taneja2025b} and \cite{holstein2019}, we define a controlled comparison across three configurations:
+\begin{enumerate}
+    \item \textbf{Arm 1 (Reactive AI):} Course RAG Q\&A only; no student model or proactive intervention.
+    \item \textbf{Arm 2 (Personalized Reactive AI):} Student model adapts responses, but initiates help only on request.
+    \item \textbf{Arm 3 (Personalized Proactive AI):} Full closed-loop DOM/camera sensing, Revision Gate, FSM voice interruptions, and Teacher Dashboard override.
+\end{enumerate}
+Primary metrics include normalized pre/post learning gain, delayed retention score, time to mastery ($P(L_t) \ge 0.85$), independent solving rate, hint dependence, and 7-point Likert ratings for trust and cognitive load.
+
+\subsection{Technical Benchmarks}
+We further benchmark: (a) \textbf{Voice Cloning Providers} (\textit{OpenVoice} vs.\ \textit{MiniMax} vs.\ \textit{Gemini TTS}) on first-byte latency, perceived naturalness (MOS), cost per 1K characters, and regional/offline availability; and (b) \textbf{Camera Concentration Triggers} on distraction precision, false-positive rate during silent reading, and learner acceptance across cooldown settings.
+
+\section{Current Status (MP/1) and Future Work}
+\subsection{Completed in MP/1}
+We completed the 24-reference comparative literature survey, validated preliminary voice cloning with MiniMax (from reference \texttt{INPUT.wav}) and documented regional constraints on Gemini TTS, and finalized the 5-tier architecture, React + Vite UI specification, 3-role RBAC model, and hybrid Docker-DB + native-GPU deployment plan (\texttt{IMPLEMENTATION\_PLAN.md}).
+
+\subsection{Future Work (MP/2 and Beyond)}
+\begin{enumerate}
+    \item \textbf{Full-Stack Delivery and Classroom Pilot (MP/2):} Implement the FastAPI + \texttt{pgvector} + LangGraph backend, React + Vite Split/Full-Screen client, OpenVoice GPU synthesis, and live Teacher Console, followed by controlled classroom trials.
+    \item \textbf{Multilingual Regional Tutoring:} Extend the RAG bridge and voice cloning pipeline to explain concepts interactively in learners' native regional languages.
+    \item \textbf{Hybrid Dialogue-KT Fusion:} Combine quiz-based BKT updates with LLMKT-style \cite{scarlatos2025} skill extraction from open-ended voice dialogues.
+    \item \textbf{Automated Code and Proof Rubrics:} Expand grading beyond short/MCQ items to multi-step proofs and sandboxed code evaluation.
+    \item \textbf{Edge Optimization and Multimodal Avatars:} Explore WebGPU client inference and interactive video avatars while preserving strict local-only privacy guarantees.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{bloom1984} B. S. Bloom, ``The 2 Sigma Problem: The Search for Methods of Group Instruction as Effective as One-to-One Tutoring,'' \textit{Educational Researcher}, 1984.
+\bibitem{anderson2001} L. W. Anderson and D. R. Krathwohl, \textit{A Taxonomy for Learning, Teaching, and Assessing}. Longman, 2001.
+\bibitem{vygotsky1978} L. S. Vygotsky, \textit{Mind in Society}. Harvard University Press, 1978.
+\bibitem{sweller1988} J. Sweller, ``Cognitive load during problem solving: Effects on learning,'' \textit{Cognitive Science}, vol. 12, no. 2, pp. 257--285, 1988.
+\bibitem{mayer2002} R. E. Mayer, ``Multimedia learning,'' \textit{Psychology of Learning and Motivation}, vol. 41, pp. 85--139, 2002.
+\bibitem{goel2016} A. K. Goel and L. Polepeddi, ``Jill Watson: A Virtual Teaching Assistant for Online Education,'' Georgia Institute of Technology, 2016.
+\bibitem{kakar2024} S. Kakar et al., ``Jill Watson: Scaling and Deploying an AI Conversational Agent in Online Classrooms,'' in \textit{ITS 2024}, LNCS vol. 14798, pp. 78--90, 2024.
+\bibitem{taneja2025a} K. Taneja and A. K. Goel, ``MuDoC: An Interactive Multimodal Document-grounded Conversational AI System,'' arXiv:2502.09843, 2025.
+\bibitem{taneja2025b} K. Taneja, A. Singh, and A. K. Goel, ``Towards a Multimodal Document-grounded Conversational AI System for Education,'' arXiv:2504.13884, 2025.
+\bibitem{malan2023} D. J. Malan et al., ``CS50's rubber duck: A specialized LLM-based assistant,'' Harvard University, 2023.
+\bibitem{khan2023} S. Khan, ``Harnessing AI so that all students benefit,'' Khan Academy Publications, 2023.
+\bibitem{learnlm2024} Google LearnLM Team, ``Towards Responsible Development of Generative AI for Education,'' Google DeepMind, 2024.
+\bibitem{scarlatos2025} A. Scarlatos, R. S. Baker, and A. Lan, ``Exploring Knowledge Tracing in Tutor-Student Dialogues using LLMs,'' in \textit{Proc. LAK}, 2025.
+\bibitem{holstein2019} K. Holstein, B. M. McLaren, and V. Aleven, ``Student Learning Benefits of a Mixed-Reality Teacher Awareness Tool,'' in \textit{Proc. ACM CHI}, 2019.
+\bibitem{dmello2012} S. D'Mello and A. Graesser, ``Dynamics of affective states during complex learning,'' \textit{Learning and Instruction}, vol. 22, no. 2, pp. 145--157, 2012.
+\bibitem{freeman2014} S. Freeman et al., ``Active learning increases student performance in science, engineering, and mathematics,'' \textit{PNAS}, vol. 111, no. 23, pp. 8410--8415, 2014.
+\bibitem{kovanovic2015} V. Kovanovi\'c et al., ``Estimating Learning Session Times from Web Logs,'' in \textit{Proc. LAK}, pp. 245--254, 2015.
+\bibitem{lewis2020} P. Lewis et al., ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,'' in \textit{NeurIPS}, vol. 33, pp. 9459--9474, 2020.
+\bibitem{yao2022} S. Yao et al., ``ReAct: Synergizing Reasoning and Acting in Language Models,'' in \textit{ICLR}, 2022.
+\bibitem{verbert2014} K. Verbert et al., ``Learning Analytics Dashboard Applications,'' \textit{American Behavioral Scientist}, vol. 57, no. 10, pp. 1500--1509, 2014.
+\bibitem{johnson2019} J. Johnson, M. Douze, and H. J\'egou, ``Billion-scale similarity search with GPUs,'' \textit{IEEE Trans. Big Data}, vol. 7, no. 3, pp. 535--547, 2019.
+\bibitem{sadalage2012} P. J. Sadalage and M. Fowler, \textit{NoSQL Distilled}. Addison-Wesley, 2012.
+\bibitem{craik1972} F. I. M. Craik and R. S. Lockhart, ``Levels of processing: A framework for memory research,'' \textit{J. Verbal Learning and Verbal Behavior}, vol. 11, no. 6, pp. 671--684, 1972.
+\bibitem{cuban2001} L. Cuban, \textit{Oversold and Underused: Computers in the Classroom}. Harvard University Press, 2001.
+\end{thebibliography}
+
+\end{document}
