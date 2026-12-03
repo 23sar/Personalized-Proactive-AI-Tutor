@@ -2,7 +2,7 @@
 
 **Project:** MP/1 — Personalized Proactive AI Tutor  
 **Team:** Sarthak Singh (`2023CSB055`) & Mohit (`2023CSB096`)  
-**Supervisor:** Prof. MH (`manas.cs@faculty.iiests.ac.in`), Department of Computer Science & Technology, IIEST Shibpur  
+**Supervisor:** Prof. Manas Hira (`manas.cs@faculty.iiests.ac.in`), Department of Computer Science & Technology, IIEST Shibpur  
 **Target Scale:** Demo (`5–20` users) → Classroom scale (`50–120` concurrent students)
 
 ---
@@ -128,7 +128,7 @@ flowchart TD
 
 ```text
 AI TUTOR/
-├── Wate/                        # Reference research papers, decks & diagrams
+├── Resources/                   # Cited 2022–2026 research PDFs (papers/), diagrams/, decks & workflow
 ├── IMPLEMENTATION_PLAN.md       # Finalized architecture & engineering plan
 ├── MAJOR_PROJECT_REPORT.md      # Research-paper-format report (Markdown)
 ├── MAJOR_PROJECT_REPORT.tex     # IEEE-format LaTeX source

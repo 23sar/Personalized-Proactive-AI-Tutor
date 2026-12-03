@@ -1,7 +1,7 @@
 # Design and Implementation of a Personalized Proactive AI Tutor: From Reactive Answer Generation to Voice-Enabled, Learner-Aware Pedagogy
 
 **Authors:** Sarthak Singh (`2023CSB055`), Mohit (`2023CSB096`)  
-**Supervisor:** Prof. MH (`manas.cs@faculty.iiests.ac.in`)  
+**Supervisor:** Prof. Manas Hira (`manas.cs@faculty.iiests.ac.in`)  
 **Institution:** Department of Computer Science & Technology, Indian Institute of Engineering Science and Technology (IIEST), Shibpur  
 **Course / Stage:** Major Project Part 1 (`MP/1`)
 

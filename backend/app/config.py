@@ -46,6 +46,14 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
 
+    # Optional Voice Cloning provider settings
+    openvoice_url: str = ""
+    minimax_api_key: str = ""
+    minimax_group_id: str = ""
+
+    # Optional Redis URL (classroom scale)
+    redis_url: str = ""
+
 
 settings = Settings()
 settings.storage_root.mkdir(parents=True, exist_ok=True)

@@ -8,6 +8,8 @@ import struct
 import wave
 import httpx
 
+from app.config import settings
+
 
 class VoiceProvider(ABC):
     """Unified TTS / voice cloning adapter configurable by teachers and students."""
@@ -63,7 +65,7 @@ class OpenVoiceProvider(VoiceProvider):
     name = "openvoice"
 
     def __init__(self, endpoint_url: str | None = None) -> None:
-        self.endpoint_url = (endpoint_url or os.getenv("OPENVOICE_URL", "")).strip()
+        self.endpoint_url = (endpoint_url or os.getenv("OPENVOICE_URL", "") or settings.openvoice_url).strip()
 
     def synthesize(
         self,
@@ -92,8 +94,8 @@ class MiniMaxVoiceProvider(VoiceProvider):
     name = "minimax"
 
     def __init__(self, api_key: str | None = None, group_id: str | None = None) -> None:
-        self.api_key = (api_key or os.getenv("MINIMAX_API_KEY", "")).strip()
-        self.group_id = (group_id or os.getenv("MINIMAX_GROUP_ID", "")).strip()
+        self.api_key = (api_key or os.getenv("MINIMAX_API_KEY", "") or settings.minimax_api_key).strip()
+        self.group_id = (group_id or os.getenv("MINIMAX_GROUP_ID", "") or settings.minimax_group_id).strip()
 
     def synthesize(
         self,

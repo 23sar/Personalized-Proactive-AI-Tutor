@@ -29,7 +29,7 @@ def seed() -> None:
             role="admin",
         )
         teacher = User(
-            name="Prof. MH",
+            name="Prof. Manas Hira",
             email="teacher@iiests.ac.in",
             password_hash=hash_password("teacher123"),
             role="teacher",
@@ -46,7 +46,7 @@ def seed() -> None:
         vp = VoiceProfile(
             owner_id=teacher.id,
             owner_role="teacher",
-            name="Prof. MH Cloned Voice (OpenVoice)",
+            name="Prof. Manas Hira Cloned Voice (OpenVoice)",
             provider="openvoice",
         )
         db.add(vp)

@@ -1063,7 +1063,7 @@ export function App() {
             <h2 style={{ margin: 0 }}>Voice Cloning Profile Studio</h2>
             <form onSubmit={handleCreateVoiceProfile} style={{ display: "grid", gap: 10 }}>
               <div style={{ display: "grid", gap: 10, gridTemplateColumns: "1.5fr 1fr" }}>
-                <input className="input" placeholder="Profile Name (e.g., Prof MH Voice)" value={voiceName} onChange={(e) => setVoiceName(e.target.value)} required />
+                <input className="input" placeholder="Profile Name (e.g., Prof. Manas Hira Voice)" value={voiceName} onChange={(e) => setVoiceName(e.target.value)} required />
                 <select className="select" value={voiceProvider} onChange={(e) => setVoiceProvider(e.target.value as typeof voiceProvider)}>
                   <option value="openvoice">OpenVoice (Local/Cloud GPU)</option>
                   <option value="minimax">MiniMax Voice Cloning</option>

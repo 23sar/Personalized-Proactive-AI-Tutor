@@ -57,7 +57,7 @@ def test_health_and_rbac_flow(client: TestClient):
     r_teacher = client.post(
         "/api/admin/users",
         headers={"Authorization": f"Bearer {admin_token}"},
-        json={"name": "Prof MH", "email": "mh@iiests.ac.in", "password": "secret123", "role": "teacher"},
+        json={"name": "Prof. Manas Hira", "email": "mh@iiests.ac.in", "password": "secret123", "role": "teacher"},
     )
     assert r_teacher.status_code == 201
 

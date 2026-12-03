@@ -37,7 +37,7 @@ def test_teacher_live_console_override_and_voice_synthesis(client: TestClient):
     client.post(
         "/api/admin/users",
         headers={"Authorization": f"Bearer {admin_tok}"},
-        json={"name": "Prof MH", "email": "prof@iiests.ac.in", "password": "secret123", "role": "teacher"},
+        json={"name": "Prof. Manas Hira", "email": "prof@iiests.ac.in", "password": "secret123", "role": "teacher"},
     )
     teacher_tok = client.post(
         "/api/auth/login",
@@ -64,7 +64,7 @@ def test_teacher_live_console_override_and_voice_synthesis(client: TestClient):
     vp_id = client.post(
         "/api/voices",
         headers={"Authorization": f"Bearer {teacher_tok}"},
-        json={"name": "Prof MH Cloned Voice", "provider": "openvoice"},
+        json={"name": "Prof. Manas Hira Cloned Voice", "provider": "openvoice"},
     ).json()["id"]
 
     r_sample = client.post(
